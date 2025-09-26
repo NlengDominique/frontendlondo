@@ -1,1 +1,19 @@
-<p>home works!</p>
+<div>
+  <app-menu-bar [activeMenu]="activeMenu"></app-menu-bar>
+  <ng-container *ngIf="user$ | async as user">
+    <div class="flex">
+      <div class="max-[1080px]:hidden">
+        <app-sidebar [activeMenu]="activeMenu"></app-sidebar>
+      </div>
+      <div class="grow mx-5">
+        <ng-content>
+          <app-plant-list/>
+          <div class="flex justify-center">
+          
+          </div>
+        </ng-content>
+        <app-toast-container/>
+      </div>
+    </div>
+  </ng-container>
+</div>

@@ -1,6 +1,6 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { BehaviorSubject, Observable, tap } from 'rxjs';
+import { BehaviorSubject, Observable, tap, catchError, of, throwError, map } from 'rxjs'; // Ajout de throwError
 import { Router } from '@angular/router';
 import { User, LoginRequest, RegisterRequest, AuthResponse } from '../models/auth.interface';
 import { environment } from '../../environments/environment';
@@ -9,78 +9,47 @@ import { environment } from '../../environments/environment';
   providedIn: 'root'
 })
 export class AuthService {
+  private tokenKey = 'token';
+  private http = inject(HttpClient);
+  private router = inject(Router);
   private apiUrl = `${environment.apiUrl}/auth`;
-  private currentUserSubject = new BehaviorSubject<User | null>(null);
-  private tokenKey = 'plant-manager-token';
+  user = signal<User | undefined | null>(undefined);
 
-  public currentUser$ = this.currentUserSubject.asObservable();
-
-  constructor(private http: HttpClient, private router: Router) {
-    this.initializeAuth();
-  }
-
-  private initializeAuth() {
-    const token = this.getToken();
-    if (token) {
-      this.getProfile().subscribe({
-        next: (user) => this.currentUserSubject.next(user),
-        error: () => this.logout()
-      });
+  login(credentials: LoginRequest): Observable<User | null | undefined> {
+        return this.http.post(`${this.apiUrl}/login`, credentials).pipe(
+            tap((result: any) => {
+                localStorage.setItem('token', result['access_token']);
+                const user = Object.assign(new User(), result['user']);
+                this.user.set(user);
+            }),
+            map(() => this.user())
+        );
     }
-  }
+    register(registerData: RegisterRequest): Observable<AuthResponse> {
+      return this.http.post<AuthResponse>(`${this.apiUrl}/register`, registerData).pipe(
+        tap(response => {
+          const user: User = response.user;
+          this.router.navigate(['/auth/login']);
+        })
+      );
+    }
 
-  login(loginData: LoginRequest): Observable<AuthResponse> {
-    return this.http.post<AuthResponse>(`${this.apiUrl}/login`, loginData).pipe(
-      tap(response => {
-        this.setToken(response.access_token);
-        const now = new Date().toISOString();
-        const user: User = {
-          ...response.user,
-          createdAt: now,
-          updatedAt: now
-        };
-        this.currentUserSubject.next(user);
-      })
-    );
-  }
+     getUser(): Observable<User | null | undefined> {
+        return this.http.get(`${this.apiUrl}/me`).pipe(
+            tap((result: any) => {
+                const user = Object.assign(new User(), result);
+                this.user.set(user);
+            }),
+            map(() => this.user())
+        );
+    }
 
-  register(registerData: RegisterRequest): Observable<AuthResponse> {
-    return this.http.post<AuthResponse>(`${this.apiUrl}/register`, registerData).pipe(
-      tap(response => {
-        this.setToken(response.access_token);
-        const now = new Date().toISOString();
-        const user: User = {
-          ...response.user,
-          createdAt: now,
-          updatedAt: now
-        };
-        this.currentUserSubject.next(user);
-      })
-    );
-  }
-
-  logout() {
-    localStorage.removeItem(this.tokenKey);
-    this.currentUserSubject.next(null);
-    this.router.navigate(['/auth/login']);
-  }
-
-  getProfile(): Observable<User> {
-    return this.http.get<User>(`${this.apiUrl}/profile`);
-  }
-
-  getToken(): string | null {
+      getToken(): string | null {
     return localStorage.getItem(this.tokenKey);
   }
-
-  private setToken(token: string) {
-    localStorage.setItem(this.tokenKey, token);
-  }
-
   isAuthenticated(): boolean {
     const token = this.getToken();
     if (!token) return false;
-
     try {
       const payload = JSON.parse(atob(token.split('.')[1]));
       const now = Date.now() / 1000;
@@ -90,7 +59,12 @@ export class AuthService {
     }
   }
 
-  getCurrentUser(): User | null {
-    return this.currentUserSubject.value;
+  logout() {
+    localStorage.removeItem(this.tokenKey);
+    this.user.set(null);
+    this.router.navigate(['/auth/login']);
   }
+
+
+
 }

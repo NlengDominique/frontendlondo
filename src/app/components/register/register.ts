@@ -9,7 +9,6 @@ import { RegisterRequest } from '../../models/auth.interface';
   standalone: true,
   imports: [RouterLink,ReactiveFormsModule],
   templateUrl: './register.html',
-  styleUrl: './register.css'
 })
 export class Register { 
 

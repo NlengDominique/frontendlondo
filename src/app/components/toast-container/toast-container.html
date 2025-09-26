@@ -1,0 +1,13 @@
+<div class="fixed top-4 right-4 z-[1000] space-y-2">
+  @for (t of toasts(); track t.id) {
+    <div class="text-white px-4 py-3 rounded shadow flex items-center gap-3" [ngClass]="getBg(t.type)">
+      <span>{{ t.message }}</span>
+      <button class="ml-2 text-white/80 hover:text-white" (click)="dismiss(t.id)">✕</button>
+    </div>
+  }
+  @if (toasts().length === 0) {
+    <span class="hidden"></span>
+  }
+</div>
+
+

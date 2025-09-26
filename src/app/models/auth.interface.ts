@@ -2,8 +2,11 @@ export interface User {
   id: number;
   email: string;
   name: string;
-  createdAt: string;
-  updatedAt: string;
+}
+
+export class User{
+    email: string=''
+  name: string=''
 }
 
 export interface LoginRequest {
@@ -19,9 +22,5 @@ export interface RegisterRequest {
 
 export interface AuthResponse {
   access_token: string;
-  user: {
-    id: number;
-    email: string;
-    name: string;
-  };
+  user: User
 }

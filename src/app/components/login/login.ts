@@ -7,6 +7,7 @@ import { LoginRequest } from '../../models/auth.interface';
 
 @Component({
   selector: 'app-login',
+  standalone: true,
   imports: [RouterLink,ReactiveFormsModule],
   templateUrl: './login.html',
   styleUrl: './login.css'

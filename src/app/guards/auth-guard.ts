@@ -11,10 +11,10 @@ export class AuthGuard implements CanActivate {
 
   canActivate(): boolean {
     if (this.authService.isAuthenticated()) {
-      return true
+       return true;
     } else {
-      this.router.navigate(['/auth/login'])
-      return false
+      this.router.navigate(['/auth/login']);
+      return false;
     }
   }
 }

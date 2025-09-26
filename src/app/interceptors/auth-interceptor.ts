@@ -1,32 +1,15 @@
-import { Injectable } from '@angular/core';
-import { HttpRequest, HttpHandler, HttpEvent, HttpInterceptor, HttpErrorResponse } from '@angular/common/http';
-import { Observable, throwError } from 'rxjs';
-import { catchError } from 'rxjs/operators';
-import { AuthService } from '../services/auth.service';
+import { HttpInterceptorFn } from "@angular/common/http";
 
-@Injectable()
-export class AuthInterceptor implements HttpInterceptor {
-
-  constructor(private authService: AuthService) {}
-
-  intercept<T>(request: HttpRequest<T>, next: HttpHandler): Observable<HttpEvent<T>> {
-
-    const token = this.authService.getToken();
-
-    if (token) {
-      request = request.clone({
-        setHeaders: {
-          Authorization: `Bearer ${token}`
-        }
-      });
-    }
-    return next.handle(request).pipe(
-      catchError((error: HttpErrorResponse) => {
-        if (error.status === 401) {
-          this.authService.logout();
-        }
-        return throwError(() => error);
-      })
-    );
+export const AuthInterceptor:HttpInterceptorFn = (req,next) => {
+  const token = localStorage.getItem('token')
+  if (req.url.includes('cloudinary.com')) {
+    return next(req); 
   }
+  let requestToSend = req
+     if (token) {
+        const headers = req.headers.set('Authorization', 'Bearer ' + token);
+        requestToSend = req.clone({ headers: headers });
+    }
+  
+  return next(requestToSend)
 }
