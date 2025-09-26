@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, inject } from '@angular/core';
+import { Component, Input, OnInit, effect, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Plant } from '../../models/plant.interface';
 import { WateringService, WateringEvent } from '../../services/watering.service';
@@ -15,12 +15,15 @@ export class GlobalHistoryComponent implements OnInit {
 
   private watering = inject(WateringService);
   private toast = inject(ToastService);
-
+ 
   allHistory: WateringEvent[] = [];
+
 
 ngOnInit(): void {
   this.loadAllHistory()
 }
+
+
 
   loadAllHistory() {
     this.watering.getAllHistory().subscribe({

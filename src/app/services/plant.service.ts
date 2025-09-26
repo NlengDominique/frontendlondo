@@ -21,7 +21,4 @@ export class PlantService {
     return this.http.post<Plant>(this.apiUrl, payload);
   }
 
-  waterPlant(id: number): Observable<Plant> {
-    return this.http.post<Plant>(`${this.apiUrl}/${id}/water`, {});
-  }
 }
