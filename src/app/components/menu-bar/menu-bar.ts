@@ -13,12 +13,11 @@ import { Sidebar } from '../sidebar/sidebar';
 export class MenuBar {
   private authService = inject(AuthService);
   private elementRef = inject(ElementRef);
-  @Input() activeMenu = '';
 
   openSideMenu = signal(false);
   showDropDown = signal(false);
 
-  user = this.authService.getUser(); 
+  user$ = this.authService.getUser(); 
 
   toggleSideMenu() {
     this.openSideMenu.update(v => !v);

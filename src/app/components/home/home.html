@@ -1,16 +1,13 @@
 <div>
-  <app-menu-bar [activeMenu]="activeMenu"></app-menu-bar>
-  <ng-container *ngIf="user$ | async as user">
+  <app-menu-bar></app-menu-bar>
+  <ng-container>
     <div class="flex">
       <div class="max-[1080px]:hidden">
-        <app-sidebar [activeMenu]="activeMenu"></app-sidebar>
+        <app-sidebar ></app-sidebar>
       </div>
       <div class="grow mx-5">
         <ng-content>
           <app-plant-list/>
-          <div class="flex justify-center">
-          
-          </div>
         </ng-content>
         <app-toast-container/>
       </div>

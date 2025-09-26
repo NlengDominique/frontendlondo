@@ -1,11 +1,11 @@
-export interface User {
-  id: number;
-  email: string;
-  name: string;
-}
+// export interface User {
+//   id: number;
+//   email: string;
+//   name: string;
+// }
 
 export class User{
-    email: string=''
+  email: string=''
   name: string=''
 }
 

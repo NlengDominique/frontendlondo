@@ -1,0 +1,39 @@
+@if (isOpen) {
+  <div class="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
+    <div class="bg-white rounded-lg shadow p-6 w-full max-w-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-xl font-semibold">Historique d'arrosage - {{ plant?.name }}</h3>
+        <button (click)="close()" class="text-gray-600">✕</button>
+      </div>
+      @if (historyLoading) {
+        <div class="text-gray-500">Chargement...</div>
+      } @else {
+        @if (plantHistory.length > 0) {
+          <div class="overflow-x-auto">
+            <table class="min-w-full bg-white border rounded-lg">
+              <thead class="bg-gray-50 text-left">
+                <tr>
+                  <th class="px-4 py-2">Date</th>
+                  <th class="px-4 py-2">Quantité (ml)</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (ev of plantHistory; track ev.wateredAt) {
+                  <tr class="border-t">
+                    <td class="px-4 py-2">{{ formatDate(ev.wateredAt) }}</td>
+                    <td class="px-4 py-2">{{ ev.amount || getWaterAmount(plant?.id || 0) }} ml</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        } @else {
+          <div class="text-gray-500">Aucun arrosage enregistré.</div>
+        }
+      }
+      <div class="mt-4 text-right">
+        <button (click)="close()" class="px-4 py-2 rounded border">Fermer</button>
+      </div>
+    </div>
+  </div>
+}

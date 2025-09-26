@@ -3,6 +3,6 @@ export const environment = {
   apiUrl: 'http://localhost:3000/api',
   cloudinary: {
     cloudName: 'drcu9ssrw',
-    uploadPreset: 'unsigned_preset'
+    uploadPreset: 'moneymanager'
   }
 };

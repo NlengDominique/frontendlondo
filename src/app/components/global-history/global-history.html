@@ -1,0 +1,29 @@
+<div class="mt-10">
+  <div class="flex items-center justify-between mb-3">
+    <h3 class="text-xl font-semibold">Historique global d'arrosage</h3>
+  </div>
+  @if (allHistory.length > 0) {
+    <div class="overflow-x-auto">
+      <table class="min-w-full bg-white border rounded-lg">
+        <thead class="bg-gray-50 text-left">
+          <tr>
+            <th class="px-4 py-2">Plante</th>
+            <th class="px-4 py-2">Date</th>
+            <th class="px-4 py-2">Quantité (ml)</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (ev of allHistory; track ev.wateredAt) {
+            <tr class="border-t">
+              <td class="px-4 py-2">{{ getPlantName(ev.plantId) || ev.plantId }}</td>
+              <td class="px-4 py-2">{{ formatDate(ev.wateredAt) }}</td>
+              <td class="px-4 py-2">{{ ev.amount || getWaterAmount(ev.plantId) }} ml</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else {
+    <div class="text-gray-500"> Cliquez sur Rafraîchir.</div>
+  }
+</div>

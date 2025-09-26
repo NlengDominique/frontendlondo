@@ -1,24 +1,9 @@
 <div class="w-64 h-[calc(100vh-61px)] bg-white border-gray-200/500 p-5 sticky top-[61px] z-20">
-  <ng-container *ngIf="user$ | async as user">
-    <div class="flex flex-col items-center justify-center gap-3 mt-3 mb-7">
-      <h5 class="text-gray-950 font-medium leading-6 capitalize">
-        Bienvenue {{ user.name }}
-      </h5>
-    </div>
-  </ng-container>
-
-  <div>
-    <!-- <button
-      *ngFor="let item of sideBarData"
-      (click)="navigate(item.path)"
-      [ngClass]="{
-        'text-white bg-green-800': activeMenu === item.label,
-        'text-gray-800': activeMenu !== item.label
-      }"
-      class="cursor-pointer w-full flex items-center gap-4 text-[15px] py-3 px-6 rounded-lg mb-3 hover:bg-green-100"
-    >
-
-      {{ item.label }}
-    </button> -->
-  </div>
+    @if (user$ | async; as user) {
+        <div class="flex flex-col items-center justify-center gap-3 mt-3 mb-7">
+          <h5 class="text-gray-950 font-medium leading-6 capitalize">
+            Bienvenue {{ user.name }}
+          </h5>
+        </div>
+      }
 </div>
