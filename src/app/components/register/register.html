@@ -1,0 +1,93 @@
+<div class="flex min-h-full flex-col justify-center px-6 py-12 lg:px-8">
+  <div class="sm:mx-auto sm:w-full sm:max-w-sm">
+    <h2 class="mt-10 text-center text-2xl/9 font-bold tracking-tight">Creer un compte</h2>
+  </div>
+  
+  <div class="mt-10 sm:mx-auto sm:w-full sm:max-w-sm">
+    <form
+      action="#"
+      method="POST"
+      class="space-y-6"
+      [formGroup]="registerForm"
+      (ngSubmit)="onSubmit()"
+    >
+    <div class="mt-2 w-full flex justify-center">
+      @if(errorMessage){
+      <span class="text-red-500 text-center bg-red-300 text-base p-2">{{ errorMessage }}</span>
+      }
+    </div>
+      <div>
+        <label for="name" class="block text-sm/6 font-medium">Nom</label>
+        <div class="mt-2">
+          <input
+            name="name"
+            required
+            autocomplete="name"
+            formControlName="name"
+            class="block w-full border border-gray-700 rounded-md px-3 py-1.5 text-base placeholder:text-gray-500 focus:outline-2 focus:-outline-offset-2 focus:outline-green-500 sm:text-sm/6"
+          />
+          @if(f.name.invalid && (f.name.dirty || f.name.touched)){ @if(f.name.hasError('required')){
+          <span class="text-red-500 text-sm">Le nom est requis</span>
+          } @if(f.name.hasError('minlength')){
+          <span class="text-red-500 text-sm">Le nom doit avoir au moins 3 caractères</span>
+          } }
+        </div>
+      </div>
+      <div>
+        <label for="email" class="block text-sm/6 font-medium">Email</label>
+        <div class="mt-2">
+          <input
+            id="email"
+            type="email"
+            name="email"
+            required
+            autocomplete="email"
+            formControlName="email"
+            class="block w-full border border-gray-700 rounded-md px-3 py-1.5 text-base placeholder:text-gray-500 focus:outline-2 focus:-outline-offset-2 focus:outline-green-500 sm:text-sm/6"
+          />
+          @if(f.email.invalid && f.email.touched){ @if(f.email.hasError('required')){
+          <span class="text-red-500 text-sm">Email est requis</span>
+          } @if(f.email.hasError('email')){
+          <span class="text-red-500 text-sm">Email invalide</span>
+          } }
+        </div>
+      </div>
+      <div>
+        <div class="flex items-center justify-between">
+          <label for="password" class="block text-sm/6 font-medium">Mot de passe</label>
+        </div>
+        <div class="mt-2">
+          <input
+            id="password"
+            type="password"
+            name="password"
+            formControlName="password"
+            required
+            autocomplete="current-password"
+            class="block w-full border border-gray-700 rounded-md px-3 py-1.5 text-base placeholder:text-gray-500 focus:outline-2 focus:-outline-offset-2 focus:outline-green-500 sm:text-sm/6"
+          />
+          @if(f.password.errors && f.password.touched){ @if(f.password.hasError('required')){
+          <span class="text-red-500 text-sm">Le mot de passe est requis</span>
+          } @if(f.password.hasError('minlength')){
+          <span class="text-red-500 text-sm">Le mot de passe doit avoir au moins 6 caractères</span>
+          } }
+        </div>
+      </div>
+      <div>
+        <button
+          type="submit"
+          [disabled]="registerForm.invalid || isSubmitting"
+          class="flex w-full justify-center rounded-md bg-green-500 px-3 py-1.5 text-sm/6 font-semibold text-white hover:bg-green-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
+        >
+          {{ isSubmitting ? 'En Cours...' : "S'inscrire" }}
+        </button>
+        <p class="mt-10 text-center text-sm/6 text-gray-400">
+          Vous avez deja un compte ?
+          <a routerLink="/auth/login" class="font-semibold text-green-400 hover:text-green-300"
+            >Se connecter</a
+          >
+        </p>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,32 @@
+
+<div class="flex min-h-full flex-col justify-center px-6 py-12 lg:px-8">
+   <div class="sm:mx-auto sm:w-full sm:max-w-sm">
+   <h2 class="mt-10 text-center text-2xl/9 font-bold tracking-tight ">Entrez vos identifiants</h2>
+ </div>
+  <div class="mt-10 sm:mx-auto sm:w-full sm:max-w-sm">
+    <form action="#" method="POST" class="space-y-6">
+      <div>
+        <label for="email" class="block text-sm/6 font-medium ">Email</label>
+        <div class="mt-2">
+          <input id="email" type="email" name="email" required autocomplete="email" class="block w-full border border-gray-700 rounded-md  px-3 py-1.5 text-base placeholder:text-gray-500 focus:outline-2 focus:-outline-offset-2 focus:outline-green-500 sm:text-sm/6" />
+        </div>
+      </div>
+      <div>
+        <div class="flex items-center justify-between">
+          <label for="password" class="block text-sm/6 font-medium ">Mot de passe</label>
+        </div>
+        <div class="mt-2">
+          <input id="password" type="password" name="password" required autocomplete="current-password" class="block w-full border border-gray-700 rounded-md  px-3 py-1.5 text-base placeholder:text-gray-500 focus:outline-2 focus:-outline-offset-2 focus:outline-green-500 sm:text-sm/6" />
+        </div>
+      </div>
+      <div>
+        <button type="submit" class="flex w-full justify-center rounded-md bg-green-500 px-3 py-1.5 text-sm/6 font-semibold text-white hover:bg-green-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500">Se Connecter</button>
+      </div>
+
+    <p class="mt-10 text-center text-sm/6 text-gray-400">
+     Vous n'avez pas de compte ?
+      <a routerLink="/auth/register" class="font-semibold text-green-400 hover:text-green-300">Creer un compte</a>
+    </p>
+    </form>
+  </div>
+</div>
